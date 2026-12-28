@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "gravemark-test",
+  "version": "1.0.0",
+  "name": "Gravemark play test",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "io.github.wkeremtech.gravemark.test.PlayTest"
+    ]
+  },
+  "depends": {
+    "gravemark": "*"
+  }
+}

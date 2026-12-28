@@ -1,0 +1,17 @@
+{
+  "key.category.gravemark.main": "Gravemark",
+  "key.gravemark.open": "Open death list",
+  "gravemark.title": "Your deaths",
+  "gravemark.empty": "No deaths in this world yet. Keep it up!",
+  "gravemark.left": "%s left",
+  "gravemark.gone": "items are gone",
+  "gravemark.void": "lost to the void",
+  "gravemark.other": "in %s",
+  "gravemark.reached": "You are back where you died.",
+  "gravemark.copied": "Coordinates copied",
+  "gravemark.track": "Click to follow",
+  "gravemark.tracking": "Following",
+  "gravemark.stop": "Stop following",
+  "gravemark.copy": "Copy newest",
+  "gravemark.search": "Search..."
+}

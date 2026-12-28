@@ -1,0 +1,17 @@
+{
+  "key.category.gravemark.main": "Gravemark",
+  "key.gravemark.open": "Ölüm listesini aç",
+  "gravemark.title": "Ölümlerin",
+  "gravemark.empty": "Bu dünyada henüz ölmedin. Böyle devam!",
+  "gravemark.left": "%s kaldı",
+  "gravemark.gone": "eşyalar gitti",
+  "gravemark.void": "boşluğa düştü",
+  "gravemark.other": "%s içinde",
+  "gravemark.reached": "Öldüğün yere geri döndün.",
+  "gravemark.copied": "Koordinatlar kopyalandı",
+  "gravemark.track": "Takip etmek için tıkla",
+  "gravemark.tracking": "Takip ediliyor",
+  "gravemark.stop": "Takibi bırak",
+  "gravemark.copy": "Sonuncuyu kopyala",
+  "gravemark.search": "Ara..."
+}

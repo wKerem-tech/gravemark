@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "gravemark",
+  "version": "${version}",
+  "name": "Gravemark",
+  "description": "Points you back to where you died and counts down the time your items have left.",
+  "authors": [
+    "wKerem-tech"
+  ],
+  "contact": {
+    "homepage": "https://github.com/wKerem-tech/gravemark",
+    "sources": "https://github.com/wKerem-tech/gravemark",
+    "issues": "https://github.com/wKerem-tech/gravemark/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/gravemark/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "io.github.wkeremtech.gravemark.Gravemark"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

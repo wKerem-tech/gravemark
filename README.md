@@ -4,6 +4,8 @@
 
 Points you back to where you died and counts down the time your items have left.
 
+![Screenshot](docs/screenshot.png)
+
 ## What it does
 
 - An arrow, the distance and a countdown on screen after you die.

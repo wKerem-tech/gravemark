@@ -1,6 +1,7 @@
 package io.github.wkeremtech.gravemark;
 
 import com.google.gson.reflect.TypeToken;
+import io.github.wkeremtech.gravemark.mixin.DeathScreenAccessor;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -75,7 +76,10 @@ public final class Gravemark implements ClientModInitializer {
 
         boolean dead = player.isDeadOrDying();
         if (dead && !wasDead) died(mc, player);
-        if (dead) aliveTicks = 0;
+        if (dead) {
+            aliveTicks = 0;
+            readCause(mc);
+        }
         wasDead = dead;
         if (mc.isPaused()) return;
 
@@ -104,6 +108,14 @@ public final class Gravemark implements ClientModInitializer {
         }
     }
 
+    private static void readCause(Minecraft mc) {
+        if (here().isEmpty() || !here().getFirst().cause.isEmpty()) return;
+        if (mc.screen instanceof DeathScreenAccessor screen && screen.gravemark$cause() != null) {
+            here().getFirst().cause = screen.gravemark$cause().getString();
+            save();
+        }
+    }
+
     private static void died(Minecraft mc, LocalPlayer player) {
         Grave grave = new Grave();
         grave.dimension = Places.dimension();
@@ -111,7 +123,6 @@ public final class Gravemark implements ClientModInitializer {
         grave.y = player.getBlockY();
         grave.z = player.getBlockZ();
         grave.when = System.currentTimeMillis();
-        grave.cause = player.getCombatTracker().getDeathMessage().getString();
         grave.inVoid = player.getY() < mc.level.getMinY();
         List<Grave> list = here();
         for (Grave old : list) old.closed = true;

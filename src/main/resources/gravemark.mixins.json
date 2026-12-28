@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "io.github.wkeremtech.gravemark.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "DeathScreenAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

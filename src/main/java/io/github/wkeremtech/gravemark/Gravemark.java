@@ -70,6 +70,7 @@ public final class Gravemark implements ClientModInitializer {
         LocalPlayer player = mc.player;
         if (player == null || mc.level == null) {
             wasDead = false;
+            aliveTicks = 0;
             return;
         }
         while (open.consumeClick()) mc.setScreen(new DeathList(mc.screen));
@@ -124,6 +125,9 @@ public final class Gravemark implements ClientModInitializer {
         grave.z = player.getBlockZ();
         grave.when = System.currentTimeMillis();
         grave.inVoid = player.getY() < mc.level.getMinY();
+        // Right after joining the inventory may not have arrived yet, so it is not known what was lost.
+        if (aliveTicks < 40) itemsBefore = -1;
+        grave.closed = itemsBefore == 0;
         List<Grave> list = here();
         for (Grave old : list) old.closed = true;
         list.addFirst(grave);

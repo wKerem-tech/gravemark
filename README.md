@@ -9,7 +9,7 @@ Points you back to where you died and counts down the time your items have left.
 - An arrow, the distance and a countdown on screen after you die.
 - The countdown only runs while you are close enough for the game to age your items, so it does not lie when you respawn far away.
 - Remembers your last 20 deaths per world or server, with the cause and coordinates.
-- Goes away by itself when you reach the spot, or when you kept your inventory.
+- Goes away by itself when you reach the spot, and does not bother you when you kept your inventory or carried nothing.
 - Tells you when you fell into the void and there is nothing to collect.
 
 ## Keys

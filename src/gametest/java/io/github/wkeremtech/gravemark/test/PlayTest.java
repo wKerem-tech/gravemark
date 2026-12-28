@@ -10,6 +10,11 @@ import net.minecraft.client.gui.screens.DeathScreen;
 public final class PlayTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext context) {
+        // The test machine has no graphics card, so keep the world small.
+        context.runOnClient(mc -> {
+            mc.options.renderDistance().set(5);
+            mc.options.simulationDistance().set(5);
+        });
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             world.getClientWorld().waitForChunksRender();
             world.getServer().runCommand("give @p diamond 5");
@@ -33,6 +38,7 @@ public final class PlayTest implements FabricClientGameTest {
             context.takeScreenshot("reached");
 
             world.getServer().runCommand("gamerule keep_inventory true");
+            world.getServer().runCommand("give @p emerald 3");
             context.waitTicks(50);
             die(context, world);
             context.waitTicks(60);
